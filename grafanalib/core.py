@@ -743,6 +743,27 @@ class Template(object):
     hide = attr.ib(default=SHOW)
     sort = attr.ib(default=SORT_ALPHA_ASC)
 
+    def to_json_data(self):
+        return {
+            'allValue': self.allValue,
+            'current': self._current,
+            'datasource': self.dataSource,
+            'hide': self.hide,
+            'includeAll': self.includeAll,
+            'label': self.label,
+            'multi': self.multi,
+            'name': self.name,
+            'options': self.options,
+            'query': self.query,
+            'refresh': self.refresh,
+            'regex': self.regex,
+            'sort': self.sort,
+            'type': self.type,
+            'useTags': self.useTags,
+            'tagsQuery': self.tagsQuery,
+            'tagValuesQuery': self.tagValuesQuery,
+        }
+
     def __attrs_post_init__(self):
         if self.type == 'custom':
             if len(self.options) == 0:
@@ -767,27 +788,6 @@ class Template(object):
                 'value': self.default,
                 'tags': [],
             }
-
-    def to_json_data(self):
-        return {
-            'allValue': self.allValue,
-            'current': self._current,
-            'datasource': self.dataSource,
-            'hide': self.hide,
-            'includeAll': self.includeAll,
-            'label': self.label,
-            'multi': self.multi,
-            'name': self.name,
-            'options': self.options,
-            'query': self.query,
-            'refresh': self.refresh,
-            'regex': self.regex,
-            'sort': self.sort,
-            'type': self.type,
-            'useTags': self.useTags,
-            'tagsQuery': self.tagsQuery,
-            'tagValuesQuery': self.tagValuesQuery,
-        }
 
 
 @attr.s
