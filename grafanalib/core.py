@@ -390,20 +390,8 @@ class Target(object):
     datasource = attr.ib(default="")
 
     def to_json_data(self):
-        return {
-            'expr': self.expr,
-            'target': self.target,
-            'format': self.format,
-            'hide': self.hide,
-            'interval': self.interval,
-            'intervalFactor': self.intervalFactor,
-            'legendFormat': self.legendFormat,
-            'metric': self.metric,
-            'refId': self.refId,
-            'step': self.step,
-            'instant': self.instant,
-            'datasource': self.datasource,
-        }
+        """TODO: Implement this function"""
+        pass
 
 
 @attr.s
