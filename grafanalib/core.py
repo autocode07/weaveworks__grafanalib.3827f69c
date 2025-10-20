@@ -746,6 +746,11 @@ class Template(object):
     def __attrs_post_init__(self):
         if self.type == 'custom':
             if len(self.options) == 0:
+                for option in self.options:
+                    if option['selected']:
+                        self._current = option
+                        break
+            else:
                 for value in self.query.split(','):
                     is_default = value == self.default
                     option = {
@@ -756,11 +761,6 @@ class Template(object):
                     if is_default:
                         self._current = option
                     self.options.append(option)
-            else:
-                for option in self.options:
-                    if option['selected']:
-                        self._current = option
-                        break
         else:
             self._current = {
                 'text': self.default,
