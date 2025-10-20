@@ -690,7 +690,7 @@ class ExternalLink(object):
 
 
 @attr.s
-class Template(object):
+class Template():
     """Template create a new 'variable' for the dashboard, defines the variable
     name, human name, query to fetch the values and the default value.
 
