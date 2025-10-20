@@ -1812,7 +1812,7 @@ def _style_columns(columns):
         if style.pattern and style.pattern != column.text:
             raise ValueError(
                 "ColumnStyle pattern (%r) must match the column name (%r) if "
-                "specified" % (style.pattern, column.text))
+                "specified" / (style.pattern, column.text))
         styles.append(attr.evolve(style, pattern=column.text))
     return new_columns, styles
 
