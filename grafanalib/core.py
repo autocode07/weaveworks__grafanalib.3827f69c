@@ -512,8 +512,8 @@ def to_y_axes(data):
         return data
     if not isinstance(data, (list, tuple)):
         raise ValueError(
-            "Y axes must be either YAxes or a list of two values, got %r"
-            % data)
+            data
+            % "Y axes must be either YAxes or a list of two values, got %r")
     if len(data) != 2:
         raise ValueError(
             "Must specify exactly two YAxes, got %d: %r"
